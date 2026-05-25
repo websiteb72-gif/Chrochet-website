@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Home of Crochet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --rose: #e8a0b0;
+    --rose-dark: #c0576e;
+    --rose-light: #fdf0f3;
+    --cream: #fdf8f2;
+    --text: #2c1a1f;
+    --muted: #7a5a63;
+    --accent: #b5485f;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
+
+  .hero {
+    background: linear-gradient(135deg, #fdf0f3 0%, #fdf8f2 60%, #fce4ea 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(232,160,176,0.18);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(181,72,95,0.1);
+  }
+  .logo-circle {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    border: 3px solid var(--rose);
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 20px rgba(181,72,95,0.12);
+    position: relative; z-index: 1;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 7vw, 3.5rem);
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    position: relative; z-index: 1;
+  }
+  .hero h1 em { color: var(--accent); font-style: italic; }
+  .tagline {
+    font-size: 1.05rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 2rem;
+    max-width: 380px;
+    line-height: 1.6;
+    position: relative; z-index: 1;
+  }
+  .badge-row {
+    display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 2rem; position: relative; z-index: 1;
+  }
+  .badge {
+    background: #fff;
+    border: 1px solid var(--rose);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 50px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+    position: relative; z-index: 1;
+    box-shadow: 0 4px 16px rgba(181,72,95,0.25);
+  }
+  .btn-primary:hover { background: var(--rose-dark); transform: translateY(-2px); }
+
+  .section { padding: 4rem 2rem; max-width: 700px; margin: 0 auto; text-align: center; }
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rose-dark);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    margin-bottom: 1.25rem;
+    color: var(--text);
+  }
+  .section p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .divider {
+    text-align: center;
+    color: var(--rose);
+    font-size: 1.4rem;
+    letter-spacing: 0.4em;
+    margin: 0.5rem 0;
+  }
+
+  .offers-bg { background: var(--rose-light); padding: 4rem 2rem; }
+  .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    max-width: 700px;
+    margin: 2rem auto 0;
+  }
+  .offer-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    border: 1px solid rgba(232,160,176,0.4);
+  }
+  .offer-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .offer-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+  .offer-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  .info-strip {
+    background: var(--accent);
+    color: #fff;
+    text-align: center;
+    padding: 1.5rem 2rem;
+    font-size: 0.9rem;
+    line-height: 2;
+  }
+  .info-strip strong { font-weight: 500; }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 480px;
+    margin: 2rem auto 0;
+    text-align: left;
+  }
+  .step { display: flex; gap: 1rem; align-items: flex-start; }
+  .step-num {
+    min-width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--rose-light);
+    border: 1.5px solid var(--rose);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 0.95rem;
+  }
+  .step-text h4 { font-size: 0.95rem; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .step-text p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  .cta-section {
+    background: linear-gradient(135deg, #fce4ea, #fdf8f2);
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .cta-section p { color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem; }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    border-top: 1px solid rgba(232,160,176,0.3);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeUp 0.7s ease both; }
+  .hero > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero > *:nth-child(3) { animation-delay: 0.25s; }
+  .hero > *:nth-child(4) { animation-delay: 0.35s; }
+  .hero > *:nth-child(5) { animation-delay: 0.45s; }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="logo-circle">🧶</div>
+  <h1>Home of <em>Crochet</em></h1>
+  <p class="tagline">Handmade crochet gifts crafted with love — custom orders available, shipping all over India 🇮🇳</p>
+  <div class="badge-row">
+    <span class="badge">✦ Handmade with love</span>
+    <span class="badge">✦ Custom orders</span>
+    <span class="badge">✦ Pan India shipping</span>
+  </div>
+  <a href="https://instagram.com/home_of_crochet1" target="_blank" class="btn-primary">DM to Order on Instagram</a>
+</section>
+
+<div class="divider">✦ ✦ ✦</div>
+
+<section class="section">
+  <p class="section-label">about me</p>
+  <h2>Every stitch tells a story</h2>
+  <p>Hi! Welcome to Home of Crochet — a small handmade business where every piece is made with patience, love, and care. Whether it's a gift for someone special or a little something for yourself, each item is crafted just for you.</p>
+</section>
+
+<div class="offers-bg">
+  <div style="text-align:center;">
+    <p class="section-label">what i make</p>
+    <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.6rem,5vw,2.2rem); color:var(--text);">Made with every loop</h2>
+  </div>
+  <div class="offers-grid">
+    <div class="offer-card">
+      <div class="offer-icon">🌹</div>
+      <h3>Crochet Flowers</h3>
+      <p>Beautiful roses & bouquets that never wilt</p>
+    </div>
+    <div class="offer-card">
+      <div class="offer-icon">🎀</div>
+      <h3>Hair Accessories</h3>
+      <p>Cute clips & pins, handmade just for you</p>
+    </div>
+    <div class="offer-card">
+      <div class="offer-icon">🎁</div>
+      <h3>Gift Items</h3>
+      <p>Heartfelt gifts for every occasion</p>
+    </div>
+    <div class="offer-card">
+      <div class="offer-icon">✏️</div>
+      <h3>Custom Orders</h3>
+      <p>Tell me what you want — I'll make it!</p>
+    </div>
+  </div>
+</div>
+
+<div class="info-strip">
+  <strong>50% advance</strong> to confirm your order &nbsp;•&nbsp; <strong>Shipping all over India 🇮🇳</strong> &nbsp;•&nbsp; DM on Instagram to order
+</div>
+
+<section class="section">
+  <p class="section-label">how to order</p>
+  <h2>Simple as 1, 2, 3</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">
+        <h4>DM me on Instagram</h4>
+        <p>Tell me what you'd like — flowers, gifts, accessories, or something custom!</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">
+        <h4>Confirm with 50% advance</h4>
+        <p>Once we finalize the design, a small advance books your order.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">
+        <h4>Receive your handmade gift</h4>
+        <p>Your order is lovingly made and shipped straight to you, anywhere in India!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <h2>Ready to order something special?</h2>
+  <p>Slide into my DMs — I'd love to make something just for you 🧶</p>
+  <a href="https://instagram.com/home_of_crochet1" target="_blank" class="btn-primary">Message on Instagram</a>
+</div>
+
+<footer>
+  <p>© 2026 Home of Crochet &nbsp;•&nbsp; @home_of_crochet1 &nbsp;•&nbsp; Made with love in India 🇮🇳</p>
+</footer>
+
+</body>
+</html>
